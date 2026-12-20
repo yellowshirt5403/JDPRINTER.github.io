@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="ta">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>J.D Printer scratch cards</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="Five digital scratch cards for J.D Printer, an offset printing shop. A visitor scratches each silver foil card with a finger or mouse to reveal an offer such as a discount on visiting cards, bill books, wedding invitations or a free photo frame. Looks like printed ink-colour cards with halftone dots. Also called a scratch and win page or offer cards.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=Noto+Sans+Tamil:wght@400;600&display=swap">
+<style>
+  /* Layout: a proof-sheet of five ink-coloured cards (cyan, magenta, yellow, key black, spot orange), each under a silver foil. */
+  :root {
+    --paper: #F3F5F8;
+    --surface: #FFFFFF;
+    --ink: #14171C;
+    --muted: #566070;
+    --rule: #D3D9E1;
+    --c: #007DB0;
+    --m: #C80068;
+    --y: #FFD400;
+    --k: #1A1C22;
+    --s: #C2410C;
+    --font-display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+    --font-body: "Inter", "Noto Sans Tamil", "Segoe UI", system-ui, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #0E1115; --surface: #171B21; --ink: #EDF0F4; --muted: #9AA4B2; --rule: #272D36;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --paper: #0E1115; --surface: #171B21; --ink: #EDF0F4; --muted: #9AA4B2; --rule: #272D36;
+    color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 1.55;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-block: 28px 40px;
+  }
+  .wrap { max-width: 1040px; margin: 0 auto; display: flex; flex-direction: column; gap: 28px; }
+
+  header { display: flex; flex-direction: column; gap: 14px; padding-bottom: 20px; border-bottom: 1px solid var(--rule); }
+  .brandrow { display: flex; align-items: center; justify-content: space-between; gap: 12px 24px; flex-wrap: wrap; }
+  .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+  .reg { flex: none; color: var(--ink); }
+  .wordmark { font-family: var(--font-display); font-weight: 700; font-size: 1.5rem; letter-spacing: .08em; line-height: 1; }
+  .inks { display: flex; gap: 5px; margin-top: 7px; }
+  .inks i { width: 10px; height: 10px; border-radius: 50%; display: block; }
+  .count { font-variant-numeric: tabular-nums; font-size: .9rem; color: var(--muted); }
+  .count b { font-family: var(--font-display); font-size: 1.5rem; color: var(--ink); font-weight: 700; }
+  .services { margin: 0; font-size: .84rem; color: var(--muted); }
+
+  .intro { display: flex; flex-direction: column; gap: 6px; }
+  h1 { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: clamp(2rem, 6vw, 3rem); line-height: 1.05; text-wrap: balance; }
+  .intro p { margin: 0; max-width: 62ch; color: var(--muted); }
+  .intro .ta { color: var(--ink); }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 26px 22px; }
+  .card { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+
+  .scratch { position: relative; aspect-ratio: 3 / 2; min-height: 200px; border-radius: 14px; overflow: hidden; isolation: isolate; container-type: inline-size; box-shadow: 0 1px 0 var(--rule), 0 10px 24px -14px rgba(10, 14, 20, .5); }
+  .face { position: absolute; inset: 0; padding: 16px 20px 18px; display: flex; flex-direction: column; justify-content: space-between; gap: 8px; background: var(--card-bg); color: var(--card-fg); }
+  .face::before { content: ""; position: absolute; inset: 0; background-image: radial-gradient(currentColor 1.3px, transparent 1.8px); background-size: 9px 9px; opacity: .15; -webkit-mask-image: linear-gradient(115deg, transparent 38%, #000); mask-image: linear-gradient(115deg, transparent 38%, #000); pointer-events: none; }
+  .face > * { position: relative; }
+  .top { display: flex; justify-content: space-between; gap: 8px; font-size: .68rem; letter-spacing: .14em; text-transform: uppercase; font-weight: 600; }
+  .top span:last-child { opacity: .75; font-family: var(--font-display); }
+  .big { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.9rem, 13cqw, 3.2rem); line-height: 1; overflow-wrap: anywhere; text-wrap: balance; }
+  .sub { font-weight: 600; font-size: .98rem; line-height: 1.3; }
+  .ta { font-family: "Noto Sans Tamil", var(--font-body); font-size: .86rem; opacity: .88; }
+  .bottom { display: flex; flex-direction: column; gap: 2px; }
+
+  .c1 { --card-bg: var(--c); --card-fg: #FFFFFF; }
+  .c2 { --card-bg: var(--m); --card-fg: #FFFFFF; }
+  .c3 { --card-bg: var(--y); --card-fg: #1A1C22; }
+  .c4 { --card-bg: var(--k); --card-fg: #FFD400; }
+  .c5 { --card-bg: var(--s); --card-fg: #FFFFFF; }
+
+  canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: grab; transition: opacity .5s ease; z-index: 2; }
+  .card.is-open canvas { opacity: 0; pointer-events: none; }
+  .card.is-open .scratch { animation: pop .45s ease; }
+  @keyframes pop { 0% { transform: scale(.985); } 60% { transform: scale(1.012); } 100% { transform: scale(1); } }
+
+  .linkbtn { align-self: flex-start; appearance: none; background: none; border: 0; padding: 4px 0; font: inherit; font-size: .82rem; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+  .linkbtn:hover { color: var(--ink); }
+  :focus-visible { outline: 2px solid var(--c); outline-offset: 3px; border-radius: 4px; }
+
+  footer { display: flex; flex-direction: column; gap: 4px; padding-top: 18px; border-top: 1px solid var(--rule); font-size: .84rem; color: var(--muted); }
+  footer p { margin: 0; }
+
+  @media (prefers-reduced-motion: reduce) {
+    canvas { transition: none; }
+    .card.is-open .scratch { animation: none; }
+  }
+</style>
+
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brandrow">
+      <div class="brand">
+        <svg class="reg" width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <circle cx="17" cy="17" r="8"/><circle cx="17" cy="17" r="2.2" fill="currentColor" stroke="none"/>
+          <path d="M17 1v10M17 23v10M1 17h10M23 17h10"/>
+        </svg>
+        <div>
+          <div class="wordmark">J.D PRINTER</div>
+          <div class="inks" aria-hidden="true"><i style="background:var(--c)"></i><i style="background:var(--m)"></i><i style="background:var(--y)"></i><i style="background:#8a909b"></i></div>
+        </div>
+      </div>
+      <div class="count" aria-live="polite"><b id="opened">0</b> / 5 திறந்தது</div>
+    </div>
+    <p class="services">ஆஃப்செட் பிரிண்டிங் · விசிட்டிங் கார்டு · அழைப்பிதழ் · பில் புக் · போட்டோ ஃப்ரேம்</p>
+  </header>
+
+  <section class="intro">
+    <h1>Scratch &amp; Win</h1>
+    <p>ஐந்து கார்டுகள், ஐந்து சலுகைகள். வெள்ளி நிறப் பூச்சை விரலால் அல்லது மவுஸால் தேய்த்துப் பாருங்கள்.</p>
+    <p><strong style="color: var(--ink)">Offers valid till 1 January 2027 · சலுகை 1 ஜனவரி 2027 வரை.</strong></p>
+  </section>
+
+  <main class="grid" id="grid"></main>
+
+  <footer>
+    <p>ஒரு வாடிக்கையாளருக்கு ஒரு கார்டு. ஆர்டர் செய்யும்போது வெற்றி பெற்ற கார்டை கடையில் காட்டவும்.</p>
+    <p>கடை தொடர்பு எண்: <strong style="color: var(--ink); font-variant-numeric: tabular-nums">9363413862</strong></p>
+  </footer>
+</div>
+
+<script>
+  var OFFERS = [
+    { cls: 'c1', kind: 'Free design',   big: 'FREE',          sub: 'Visiting card designing', ta: 'விசிட்டிங் கார்டு டிசைன் இலவசம்' },
+    { cls: 'c2', kind: 'Discount',      big: 'FLAT 10% OFF',  sub: 'Bill book',               ta: 'பில் புக்கிற்கு 10% தள்ளுபடி' },
+    { cls: 'c3', kind: 'Free design',   big: 'FREE',          sub: 'Invitation designing',    ta: 'அழைப்பிதழ் டிசைன் இலவசம்' },
+    { cls: 'c4', kind: 'Special price', big: 'JUST \u20B9380', sub: 'Calendar photo frame',    ta: 'காலண்டர் போட்டோ ஃப்ரேம் வெறும் \u20B9380' },
+    { cls: 'c5', kind: 'Coupon',        big: '\u20B9100 OFF', sub: 'Discount coupon',         ta: '\u20B9100 தள்ளுபடி கூப்பன்' }
+  ];
+
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
+  document.getElementById('grid').innerHTML = OFFERS.map(function (o, i) {
+    return '<article class="card" data-i="' + i + '">' +
+      '<div class="scratch">' +
+        '<div class="face ' + o.cls + '">' +
+          '<div class="top"><span>' + esc(o.kind) + '</span><span>J.D PRINTER</span></div>' +
+          '<div class="big">' + esc(o.big) + '</div>' +
+          '<div class="bottom"><div class="sub">' + esc(o.sub) + '</div>' + (o.ta ? '<div class="ta">' + esc(o.ta) + '</div>' : '') + '</div>' +
+        '</div>' +
+        '<canvas aria-hidden="true"></canvas>' +
+      '</div>' +
+      '<button type="button" class="linkbtn" id="btn' + i + '">தேய்க்காமலே பார்க்க</button>' +
+    '</article>';
+  }).join('');
+
+  function drawFoil(ctx, w, h) {
+    var g = ctx.createLinearGradient(0, 0, w, h);
+    g.addColorStop(0, '#aeb4be'); g.addColorStop(0.35, '#eceff3'); g.addColorStop(0.55, '#c3c9d2'); g.addColorStop(1, '#e4e8ed');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+
+    ctx.fillStyle = 'rgba(40,48,60,0.11)';
+    for (var y = 4, r = 0; y < h; y += 7, r++) {
+      for (var x = (r % 2) * 3.5 + 3; x < w; x += 7) {
+        ctx.beginPath(); ctx.arc(x, y, 1.1, 0, 6.2832); ctx.fill();
+      }
+    }
+
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#434b59';
+    ctx.font = '700 ' + Math.max(18, w * 0.085) + 'px "Space Grotesk", sans-serif';
+    ctx.fillText('J.D PRINTER', w / 2, h * 0.36);
+    ctx.font = '600 ' + Math.max(14, w * 0.055) + 'px "Noto Sans Tamil", sans-serif';
+    ctx.fillText('தேய்த்து வெல்லுங்கள்', w / 2, h * 0.53);
+    ctx.font = '400 ' + Math.max(12, w * 0.042) + 'px "Noto Sans Tamil", sans-serif';
+    ctx.fillText('இங்கே தேய்க்கவும்', w / 2, h * 0.67);
+
+    var cols = ['#00A0DC', '#E6007E', '#FFD400', '#1A1C22'], gap = 16, x0 = w / 2 - gap * 1.5;
+    for (var k = 0; k < 4; k++) {
+      ctx.fillStyle = cols[k]; ctx.beginPath(); ctx.arc(x0 + k * gap, h * 0.85, 4.5, 0, 6.2832); ctx.fill();
+    }
+  }
+
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.card'));
+  var openedEl = document.getElementById('opened');
+  var states = [];
+
+  function updateCount() {
+    openedEl.textContent = document.querySelectorAll('.card.is-open').length;
+  }
+
+  function setup(card, i) {
+    var wrap = card.querySelector('.scratch');
+    var cv = card.querySelector('canvas');
+    var ctx = cv.getContext('2d', { willReadFrequently: true });
+    var btn = card.querySelector('.linkbtn');
+    var st = { touched: false, done: false, down: false, last: null, lastCheck: 0, w: 0, h: 0 };
+    states.push(st);
+
+    function paint() {
+      var r = wrap.getBoundingClientRect();
+      var d = Math.min(window.devicePixelRatio || 1, 2);
+      st.w = r.width; st.h = r.height;
+      cv.width = Math.round(r.width * d); cv.height = Math.round(r.height * d);
+      ctx.setTransform(d, 0, 0, d, 0, 0);
+      ctx.globalCompositeOperation = 'source-over';
+      drawFoil(ctx, r.width, r.height);
+    }
+    st.paint = paint;
+
+    function cleared() {
+      var data;
+      try { data = ctx.getImageData(0, 0, cv.width, cv.height).data; } catch (e) { return 0; }
+      var n = 0, total = 0;
+      for (var p = 3; p < data.length; p += 32) { total++; if (data[p] < 10) n++; }
+      return total ? n / total : 0;
+    }
+
+    function reveal() {
+      if (st.done) return;
+      st.done = true; card.classList.add('is-open');
+      btn.textContent = 'மீண்டும் தேய்க்க';
+      updateCount();
+    }
+    function reset() {
+      st.done = false; st.touched = false; card.classList.remove('is-open');
+      btn.textContent = 'தேய்க்காமலே பார்க்க';
+      paint(); updateCount();
+    }
+
+    function pos(e) {
+      var r = wrap.getBoundingClientRect();
+      return { x: e.clientX - r.left, y: e.clientY - r.top };
+    }
+    function erase(a, b) {
+      ctx.globalCompositeOperation = 'destination-out';
+      ctx.lineWidth = 38; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+      ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+      ctx.beginPath(); ctx.arc(b.x, b.y, 19, 0, 6.2832); ctx.fill();
+    }
+
+    cv.addEventListener('pointerdown', function (e) {
+      if (st.done) return;
+      st.down = true; st.touched = true;
+      try { cv.setPointerCapture(e.pointerId); } catch (err) {}
+      st.last = pos(e); erase(st.last, st.last);
+      cv.style.cursor = 'grabbing';
+    });
+    cv.addEventListener('pointermove', function (e) {
+      if (!st.down || st.done) return;
+      var p = pos(e); erase(st.last, p); st.last = p;
+      var now = Date.now();
+      if (now - st.lastCheck > 220) { st.lastCheck = now; if (cleared() > 0.5) reveal(); }
+    });
+    function end() {
+      if (!st.down) return;
+      st.down = false; cv.style.cursor = 'grab';
+      if (!st.done && cleared() > 0.5) reveal();
+    }
+    cv.addEventListener('pointerup', end);
+    cv.addEventListener('pointercancel', end);
+
+    btn.addEventListener('click', function () { if (st.done) reset(); else reveal(); });
+
+    if (window.ResizeObserver) {
+      new ResizeObserver(function () { if (!st.touched && !st.done) paint(); }).observe(wrap);
+    }
+    paint();
+  }
+
+  cards.forEach(setup);
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(function () {
+      states.forEach(function (st) { if (!st.touched && !st.done) st.paint(); });
+    });
+  }
+</script>
+
+</body>
+</html>
